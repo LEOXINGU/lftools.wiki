@@ -30,7 +30,7 @@ pip3 install Pillow
     <li>
       <a href="#cadastre">Cadastre</a>
       <ul>
-        <li><a href="#connect-feições">Connect feições</a></li>
+        <li><a href="#connect-features">Connect features</a></li>
       </ul>
       <ul>
         <li><a href="#front-lot-lines">Front Lot Lines</a></li>
@@ -493,7 +493,7 @@ pip3 install Pillow
 ## Cadastre
 
 
-### Connect feições
+### Connect features
 Creates new vertices between adjacent polygons to ensure perfect connectivity (topology) between them.
 <div align="center">
 <table style="text-align: left; width: 275px;" border="0" cellpadding="0" cellspacing="0">
