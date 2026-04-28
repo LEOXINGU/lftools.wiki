@@ -3,22 +3,71 @@
     <img src="https://github.com/LEOXINGU/lftools/blob/main/images/lftools_logo.png" alt="Logo" width="90" height="75">
   <h3 align="center">LF Tools</h3>
   <p align="center">
-    <b><i>Tools for cartographic production, surveying, digital image processing and spatial analysis</i><b>
+    <b><i>A comprehensive open-source geospatial toolkit for cartography, surveying, and spatial analysis in QGIS</i><b>
     <br />
   </p>
 </p>
 
-## Tutorials
-<div style="text-align: center;"><a
- style="font-weight: bold;"
- href="https://www.youtube.com/watch?v=uuy39iutMhM&list=PLswoyLl1BbPp4zd-M4CmP_B2Qr2ROY3LT&index=1">Click here to learn how to use the LFTools plugin on YouTube</a></div>
 
-## Requirement for QGIS 3.22 in MacOS:
-    
-Install the following package as follows:
+### 🚀 Installation Guide (QGIS + LFTools)
+
+Recommended QGIS Version (LTR)
+
+For the best stability and compatibility, it is highly recommended to use **LFTools with the QGIS LTR (Long Term Release) version**.
+
+👉 Download the latest QGIS LTR version here:  
+🔗 <a href="https://qgis.org/download/" target="_blank" rel="noopener noreferrer">QGIS Official Download Page</a>
+
+
+For step-by-step instructions on installing QGIS and the LFTools plugin, watch this tutorial:
+
+🎥 <a href="https://www.youtube.com/watch?v=XOTCQppKQJY&list=PLswoyLl1BbPrRnJhZDEIfwo6-7ECilN8V" target="_blank" rel="noopener noreferrer">QGIS and LFTools Installation Tutorial</a>
+
+---
+
+
+## ⚠️ Python Dependencies (Pillow / Matplotlib)
+
+During QGIS installation (macOS, Linux, or Windows), the internal Python environment may not include all required libraries. This can cause import errors. A common issue is related to **Pillow (PIL)** or **matplotlib**, especially when running tools like descriptive reports.
+
+If you encounter errors such as:
 ```
-pip install Pillow
+ModuleNotFoundError: No module named 'PIL'  
+ModuleNotFoundError: No module named 'matplotlib'
 ```
+
+
+### ⚙️ Install using pip (recommended)
+
+Run directly in the QGIS Python Console:
+```
+import pip  
+pip.main(["install", "Pillow"])
+```
+For matplotlib:
+```
+import pip  
+pip.main(["install", "matplotlib"])
+```
+👉 This method using **pip** has shown the most reliable results, especially on macOS and Windows.
+
+💡 For more details, follow this step-by-step tutorial:<br> 
+🔗 <a href="https://geoone.com.br/corrigir-erros-de-importacao-python-qgis/" target="_blank" rel="noopener noreferrer">How to fix Python import errors in QGIS</a>
+
+---
+
+## 🎥 Tutorials
+
+<div>
+
+🔗 <a href="https://www.youtube.com/watch?v=uuy39iutMhM&list=PLswoyLl1BbPp4zd-M4CmP_B2Qr2ROY3LT&index=1" target="_blank" rel="noopener noreferrer"><b>Watch the LFTools tutorial playlist on YouTube</b></a>
+
+
+</div>
+
+Explore step-by-step tutorials covering the main tools and workflows available in the LFTools plugin.
+
+---
 
 ## Description of each tool
 
@@ -30,9 +79,6 @@ pip install Pillow
     <li>
       <a href="#cadastre">Cadastre</a>
       <ul>
-        <li><a href="#adjoiner-lines">Adjoiner Lines</a></li>
-      </ul>
-      <ul>
         <li><a href="#connect-features">Connect features</a></li>
       </ul>
       <ul>
@@ -43,6 +89,9 @@ pip install Pillow
       </ul>
       <ul>
         <li><a href="#orient-polygons">Orient polygons</a></li>
+      </ul>
+      <ul>
+        <li><a href="#parcel-boundary-lines">Parcel Boundary Lines</a></li>
       </ul>
       </li><li>
       <a href="#cartography">Cartography</a>
@@ -84,7 +133,16 @@ pip install Pillow
         <li><a href="#copy-selected-files">Copy selected files</a></li>
       </ul>
       <ul>
-        <li><a href="#generate-gcp-file-from-layer">Generate GCP file from layer</a></li>
+        <li><a href="#export-flight-area-to-dji-kml">Export Flight Area to DJI KML</a></li>
+      </ul>
+      <ul>
+        <li><a href="#generate-gcp-file-for-agisoft-metashape">Generate GCP file for Agisoft Metashape</a></li>
+      </ul>
+      <ul>
+        <li><a href="#generate-gcp-file-for-webodm">Generate GCP file for WebODM</a></li>
+      </ul>
+      <ul>
+        <li><a href="#generate-gcp-for-cloudcompare">Generate GCP for CloudCompare</a></li>
       </ul>
       <ul>
         <li><a href="#georeferencing-adjustment">Georeferencing Adjustment</a></li>
@@ -120,6 +178,9 @@ pip install Pillow
       </ul>
       <ul>
         <li><a href="#get-attribute-by-location">Get attribute by location</a></li>
+      </ul>
+      <ul>
+        <li><a href="#magic-styles">Magic Styles</a></li>
       </ul>
       <ul>
         <li><a href="#measure-layers">Measure layers</a></li>
@@ -166,6 +227,20 @@ pip install Pillow
       </ul>
       <ul>
         <li><a href="#restore-database">Restore database</a></li>
+      </ul>
+      </li><li>
+      <a href="#quality">Quality</a>
+      <ul>
+        <li><a href="#3d-positional-accuracy">3D positional accuracy</a></li>
+      </ul>
+      <ul>
+        <li><a href="#horizontal-positional-accuracy">Horizontal positional accuracy</a></li>
+      </ul>
+      <ul>
+        <li><a href="#point-cloud-positional-accuracy">Point Cloud positional accuracy</a></li>
+      </ul>
+      <ul>
+        <li><a href="#vertical-positional-accuracy">Vertical positional accuracy</a></li>
       </ul>
       </li><li>
       <a href="#raster">Raster</a>
@@ -237,6 +312,9 @@ pip install Pillow
       </li><li>
       <a href="#relief">Relief</a>
       <ul>
+        <li><a href="#dem-downloader">DEM Downloader</a></li>
+      </ul>
+      <ul>
         <li><a href="#dem-difference">DEM difference</a></li>
       </ul>
       <ul>
@@ -289,6 +367,17 @@ pip install Pillow
         <li><a href="#traverse-adjustment">Traverse adjustment</a></li>
       </ul>
       </li><li>
+      <a href="#vr-360°">VR 360°</a>
+      <ul>
+        <li><a href="#cubemap-to-equirectangular">Cubemap to Equirectangular</a></li>
+      </ul>
+      <ul>
+        <li><a href="#equirectangular-to-cubemap">Equirectangular to Cubemap</a></li>
+      </ul>
+      <ul>
+        <li><a href="#extract-perspective-view">Extract Perspective View</a></li>
+      </ul>
+      </li><li>
       <a href="#vector">Vector</a>
       <ul>
         <li><a href="#calculate-polygon-angles">Calculate polygon angles</a></li>
@@ -301,6 +390,9 @@ pip install Pillow
       </ul>
       <ul>
         <li><a href="#extend-lines">Extend lines</a></li>
+      </ul>
+      <ul>
+        <li><a href="#light-geometry-cleanup">Light Geometry Cleanup</a></li>
       </ul>
       <ul>
         <li><a href="#line-sequence">Line sequence</a></li>
@@ -423,10 +515,19 @@ pip install Pillow
         <li><a href="#copiar-arquivos-selecionados">Copiar arquivos selecionados</a></li>
       </ul>
       <ul>
+        <li><a href="#exportar-área-de-voo-para-kml-da-dji">Exportar área de voo para KML da DJI</a></li>
+      </ul>
+      <ul>
         <li><a href="#fotos-por-blocos">Fotos por blocos</a></li>
       </ul>
       <ul>
-        <li><a href="#gerar-arquivo-de-gcp-a-partir-de-camada">Gerar arquivo de GCP a partir de camada</a></li>
+        <li><a href="#gerar-arquivo-de-gcp-para-agisoft-metashape">Gerar arquivo de GCP para Agisoft Metashape</a></li>
+      </ul>
+      <ul>
+        <li><a href="#gerar-arquivo-de-gcp-para-o-cloudcompare">Gerar arquivo de GCP para o CloudCompare</a></li>
+      </ul>
+      <ul>
+        <li><a href="#gerar-arquivo-de-gcp-para-o-webodm">Gerar arquivo de GCP para o WebODM</a></li>
       </ul>
       <ul>
         <li><a href="#juntar-pastas">Juntar pastas</a></li>
@@ -469,10 +570,13 @@ pip install Pillow
         <li><a href="#pos-para-camada">POS para camada</a></li>
       </ul>
       <ul>
-        <li><a href="#semicinemático">Semicinemático</a></li>
+        <li><a href="#semicinemático-(stop-and-go)">Semicinemático (Stop and Go)</a></li>
       </ul>
       </li><li>
       <a href="#mão-na-roda">Mão na Roda</a>
+      <ul>
+        <li><a href="#estilos-mágicos">Estilos Mágicos</a></li>
+      </ul>
       <ul>
         <li><a href="#medir-camadas">Medir camadas</a></li>
       </ul>
@@ -512,6 +616,31 @@ pip install Pillow
       </ul>
       <ul>
         <li><a href="#trocar-codificação-de-sql">Trocar codificação de SQL</a></li>
+      </ul>
+      </li><li>
+      <a href="#qualidade">Qualidade</a>
+      <ul>
+        <li><a href="#acurácia-posicional-3d">Acurácia posicional 3D</a></li>
+      </ul>
+      <ul>
+        <li><a href="#acurácia-posicional-altimétrica">Acurácia posicional altimétrica</a></li>
+      </ul>
+      <ul>
+        <li><a href="#acurácia-posicional-de-nuvem-de-pontos">Acurácia posicional de Nuvem de Pontos</a></li>
+      </ul>
+      <ul>
+        <li><a href="#acurácia-posicional-planimétrica">Acurácia posicional planimétrica</a></li>
+      </ul>
+      </li><li>
+      <a href="#rv-360°">RV 360°</a>
+      <ul>
+        <li><a href="#cubemap-para-equiretangular">Cubemap para Equiretangular</a></li>
+      </ul>
+      <ul>
+        <li><a href="#equiretangular-para-cubemap-(gerar-faces)">Equiretangular para Cubemap (Gerar Faces)</a></li>
+      </ul>
+      <ul>
+        <li><a href="#extrair-vista-perspectiva">Extrair vista perspectiva</a></li>
       </ul>
       </li><li>
       <a href="#raster">Raster</a>
@@ -583,6 +712,9 @@ pip install Pillow
       </li><li>
       <a href="#relevo">Relevo</a>
       <ul>
+        <li><a href="#baixar-mde">Baixar MDE</a></li>
+      </ul>
+      <ul>
         <li><a href="#definir-coordenada-z-pelo-mde">Definir coordenada Z pelo MDE</a></li>
       </ul>
       <ul>
@@ -610,6 +742,9 @@ pip install Pillow
       </ul>
       <ul>
         <li><a href="#inverter-ordem-dos-vértices">Inverter ordem dos vértices</a></li>
+      </ul>
+      <ul>
+        <li><a href="#limpeza-geométrica-leve">Limpeza Geométrica Leve</a></li>
       </ul>
       <ul>
         <li><a href="#linhas-para-polígono">Linhas para polígono</a></li>
@@ -644,18 +779,6 @@ pip install Pillow
 
 ## Cadastre
 
-
-### Adjoiner Lines
-Generates adjoiner lines from a polygon layer of parcels.
-<div align="center">
-<table style="text-align: left; width: 275px;" border="0" cellpadding="0" cellspacing="0">
-  <tbody>
-    <tr>
-      <td><img src="https://github.com/LEOXINGU/lftools/blob/main/images/tutorial/cadastre_adjoiners.jpg"></td>
-    </tr>
-  </tbody>
-</table>
-</div>
 
 ### Connect features
 Creates new vertices between adjacent polygons to ensure perfect connectivity (topology) between them.
@@ -700,6 +823,18 @@ This tool orients the geometry of polygon-like features clockwise or countercloc
   <tbody>
     <tr>
       <td><img src="https://github.com/LEOXINGU/lftools/blob/main/images/tutorial/vect_orient_polygon.jpg"></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+### Parcel Boundary Lines
+Generates adjoiner lines from a polygon layer of parcels.
+<div align="center">
+<table style="text-align: left; width: 275px;" border="0" cellpadding="0" cellspacing="0">
+  <tbody>
+    <tr>
+      <td><img src="https://github.com/LEOXINGU/lftools/blob/main/images/tutorial/cadastre_adjoiners.jpg"></td>
     </tr>
   </tbody>
 </table>
@@ -852,13 +987,49 @@ This tool makes it possible to copy or move files to a new folder from a point l
 </table>
 </div>
 
-### Generate GCP file from layer
-Generate text file with Ground Control Points (GCP) from a point layer.
+### Export Flight Area to DJI KML
+Exports polygon features to a simplified KML compatible with DJI flight controllers.</br>            Multipart geometries are reduced to the first polygon part, interior rings are removed, and the output is automatically transformed to WGS84 (EPSG:4326).
+<div align="center">
+<table style="text-align: left; width: 275px;" border="0" cellpadding="0" cellspacing="0">
+  <tbody>
+    <tr>
+      <td><img src="https://github.com/LEOXINGU/lftools/blob/main/images/tutorial/drone_exportDJI_KML.jpg"></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+### Generate GCP file for Agisoft Metashape
+Generate a <b>TXT file with Ground Control Points (GCP)</b> from a <b>point layer</b><br> for import into <b>Agisoft Metashape</b>.</br><p></br>  <b>Output format:</b></br>  <code>Name, X, Y, Z, X_error, Y_error, Z_error</code></br></p></br><p></br>  <b>Notes:</b></br></p></br>  - <b>X</b> and <b>Y</b> coordinates are obtained from the <b>point geometry</b>.</br>  - <b>Z</b> values can be obtained from a <b>field</b> or from the <b>3D geometry</b> of the layer.</br>  - If no <b>Z field</b> is provided and the geometry has no <b>Z value</b>, the <b>Z coordinate</b> will be set to <b>0</b>.</br>  - For best results in <b>Agisoft Metashape</b>, use <b>projected coordinate systems</b>.</br>
+<div align="center">
+<table style="text-align: left; width: 275px;" border="0" cellpadding="0" cellspacing="0">
+  <tbody>
+    <tr>
+      <td><img src="https://github.com/LEOXINGU/lftools/blob/main/images/tutorial/drone_createGCP_Agisoft.jpg"></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+### Generate GCP file for WebODM
+Generate text file with Ground Control Points (GCP) from a point layer to WebODM.
 <div align="center">
 <table style="text-align: left; width: 275px;" border="0" cellpadding="0" cellspacing="0">
   <tbody>
     <tr>
       <td><img src="https://github.com/LEOXINGU/lftools/blob/main/images/tutorial/drone_createGCP.jpg"></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+### Generate GCP for CloudCompare
+Generate text file with Ground Control Points (GCP) from a point layer to CloudCompare.
+<div align="center">
+<table style="text-align: left; width: 275px;" border="0" cellpadding="0" cellspacing="0">
+  <tbody>
+    <tr>
+      <td><img src="https://github.com/LEOXINGU/lftools/blob/main/images/tutorial/drone_createGCPforCC.jpg"></td>
     </tr>
   </tbody>
 </table>
@@ -1001,6 +1172,18 @@ This algorithm fills in the attributes of a specific field from another layer, i
 </table>
 </div>
 
+### Magic Styles
+This tool automatically <b>applies cartographic styles</b> to your QGIS layers — as if by magic.</br>It transforms point, line, polygon and raster layers into ready-to-use visual representations for professional maps, quickly and effortlessly.
+<div align="center">
+<table style="text-align: left; width: 275px;" border="0" cellpadding="0" cellspacing="0">
+  <tbody>
+    <tr>
+      <td><img src="https://github.com/LEOXINGU/lftools/blob/main/images/tutorial/easy_magic_styles.jpg"></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
 ### Measure layers
 This tool calculates the line feature's lengths and polygon feature's perimeter and area in virtual fields for all vector layers.
 <div align="center">
@@ -1055,7 +1238,7 @@ Loads a NMEA file (protocol 0183) from GNSS receivers as a point layer.</br>Mode
 </div>
 
 ### POS file (.pos) to layer
-Loads a POS file (.pos) from GNSS processing as a point layer.</br>Compatibility: RTKLIB, IBGE-PPP.</br>Types:</br>◼️ All processed points</br>◼️ Last point
+Loads a GNSS POS file (.pos) as a point layer.</br>Compatibility: RTKLIB and IBGE-PPP.</br>Types:</br>◼️ All processed points</br>◼️ Last point</br>For relative positioning (RTK/PPK), base station standard deviations may be used to propagate rover coordinate precisions.
 <div align="center">
 <table style="text-align: left; width: 275px;" border="0" cellpadding="0" cellspacing="0">
   <tbody>
@@ -1067,7 +1250,7 @@ Loads a POS file (.pos) from GNSS processing as a point layer.</br>Compatibility
 </div>
 
 ### RTK Points Correction
-Performs base RTK correction using post-process coordinates, for example by PPP, and applies corrections to all rover points.
+Applies RTK base correction using post-processed coordinates (e.g., PPP) by computing a geocentric translation vector and applying it to all rover points. Optionally propagates positional uncertainties and provides results in both geocentric and local topocentric (E, N, U) systems.
 <div align="center">
 <table style="text-align: left; width: 275px;" border="0" cellpadding="0" cellspacing="0">
   <tbody>
@@ -1174,6 +1357,59 @@ This tool allows you to restore a database content by importing all the backup i
   <tbody>
     <tr>
       <td><img src="https://github.com/LEOXINGU/lftools/blob/main/images/tutorial/post_restore.jpg"></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+
+
+## Quality
+
+
+### 3D positional accuracy
+This tool can be used to evaluate the <b>planialtimetric (3D) positional accuracy</b> of digital cartographic products.</br></br><b>Outputs:</b></br>1. Discrepancy calculations: differences in X, Y, and Z coordinates, including the planimetric (XY) and altimetric (Z) resultants.</br>2. Accuracy report: Cartographic Accuracy Standard report containing RMSE values and classification according to PEC-PCD Planimetric and PEC-PCD Altimetric.</br></br><b>Input Requirements:</b></br> - Input layers must match <b>PointZ</b> pairs.</br> - Each vector is generated by two vertices (homologous points):</br>   1. The first vertex corresponds to the test point.</br>   2. The second vertex corresponds to the check point.
+<div align="center">
+<table style="text-align: left; width: 275px;" border="0" cellpadding="0" cellspacing="0">
+  <tbody>
+    <tr>
+      <td><img src="https://github.com/LEOXINGU/lftools/blob/main/images/tutorial/qualy_3d.jpg"></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+### Horizontal positional accuracy
+This tool can be used to evaluate the <b>planimetric (2D) positional accuracy</b> of digital cartographic products.</br></br><b>Outputs</b></br>1. <b>Discrepancy calculations</b>: differences in X and Y coordinates, including the planimetric (XY) resultants.</br>2. <b>Accuracy report</b>: Cartographic Accuracy Standard report containing RMSE values and classification according to the <b>Planimetric PEC-PCD</b>.</br></br><b>Input Requirements</b></br>- The input layer must consist of lines with two vertices.</br>- The vertices must correspond to homologous points, such that the <b>first vertex</b> corresponds to the test point and the <b>second vertex</b> corresponds to the reference point.
+<div align="center">
+<table style="text-align: left; width: 275px;" border="0" cellpadding="0" cellspacing="0">
+  <tbody>
+    <tr>
+      <td><img src="https://github.com/LEOXINGU/lftools/blob/main/images/tutorial/qualy_horizontal.jpg"></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+### Point Cloud positional accuracy
+This tool can be used to evaluate the <b>altimetric (Z) positional accuracy</b> of point clouds.</br></br><b>Outputs</b></br>1. <b>Discrepancy calculations</b> in Z for the point in the cloud closest to the reference point.</br>2. <b>Accuracy report</b>: Cartographic Accuracy Standard report containing RMSE results and classification according to the PEC-PCD.</br></br><b>Input Requirements:</b></br> - Point cloud in <b>.txt</b> format</br> - Point layer with an altitude (Z) field
+<div align="center">
+<table style="text-align: left; width: 275px;" border="0" cellpadding="0" cellspacing="0">
+  <tbody>
+    <tr>
+      <td><img src="https://github.com/LEOXINGU/lftools/blob/main/images/tutorial/qualy_pc.jpg"></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+### Vertical positional accuracy
+This tool can be used to evaluate the <b>altimetric (Z) positional accuracy</b> of a Digital Elevation Model (DEM).</br></br><b>Outputs</b></br>1. <b>Discrepancy calculations</b> in Z for the reference point.</br>2. <b>Accuracy report</b>: Cartographic Accuracy Standard report containing RMSE results and classification according to the PEC-PCD.</br></br><b>Input Requirements:</b></br> - DEM as raster layer</br> - Point layer with an altitude (Z) field
+<div align="center">
+<table style="text-align: left; width: 275px;" border="0" cellpadding="0" cellspacing="0">
+  <tbody>
+    <tr>
+      <td><img src="https://github.com/LEOXINGU/lftools/blob/main/images/tutorial/qualy_vertical.jpg"></td>
     </tr>
   </tbody>
 </table>
@@ -1446,6 +1682,18 @@ The largest width or height value of the original image is resized to the user-d
 ## Relief
 
 
+### DEM Downloader
+A tool that streamlines the download of Digital Elevation Models (DEMs), allowing the user to define the area of interest directly in QGIS. It supports access to FABDEM and other modern DEMs, automatically generating the exact clipped extent for immediate use in your projects.
+<div align="center">
+<table style="text-align: left; width: 275px;" border="0" cellpadding="0" cellspacing="0">
+  <tbody>
+    <tr>
+      <td><img src="https://github.com/LEOXINGU/lftools/blob/main/images/tutorial/relief_download.jpg"></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
 ### DEM difference
 This tool performs the difference between two Digital Elevation Models (DEM).</br>Minuend is the raster to be subtracted.</br>Subtrahend is the rastar that is subtracting.
 <div align="center">
@@ -1577,7 +1825,7 @@ Measures the degree to which features are concentrated or dispersed around the g
 
 
 ### Azimuth and distance
-Calculation of points or line from a set of azimuths and distances.
+Calculation of points or a line from a set of horizontal <b>distances</b> and <b>directions.</b></br>    <p></br>      Directions can be entered as:</br>    </p></br>    <ul></br>      <li><b>Azimuths</b> (0–360°, in decimal or DMS format), e.g.:<br></br>          <code>34°12'43.2"</code>, <code>165.25</code></br>      </li></br>      <li><b>Quadrant bearings</b> (rumo + quadrant/direction), e.g.:<br></br>          <code>34°12'43.2" NE</code>, <code>N 34°12'43.2" E</code>, <code>47°33'15.3" SE</code></br>      </li></br>    </ul></br>    <p></br>      Both formats can be mixed in the same list of directions. Bearings are automatically converted to azimuths for the traverse computation.</br>    </p></br>    
 <div align="center">
 <table style="text-align: left; width: 275px;" border="0" cellpadding="0" cellspacing="0">
   <tbody>
@@ -1650,6 +1898,47 @@ This algorithm performs the traverse adjustments of a framed polygonal by least 
 
 
 
+## VR 360°
+
+
+### Cubemap to Equirectangular
+Rebuilds a 360° equirectangular image from the six faces of a cubemap.</br>The tool reads the face images (+X, −X, +Y, −Y, +Z, −Z), recomposes the panorama, and produces a new image in standard equirectangular format.</br>Useful for returning to 360° format after editing, anonymization, or adding information directly on the cube faces.</br>When available, EXIF metadata from the original image can be reapplied to preserve GPS data and compatibility with 360° viewers.
+<div align="center">
+<table style="text-align: left; width: 275px;" border="0" cellpadding="0" cellspacing="0">
+  <tbody>
+    <tr>
+      <td><img src="https://github.com/LEOXINGU/lftools/blob/main/images/tutorial/vr360_cube_eq.jpg"></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+### Equirectangular to Cubemap
+Converts a 360° image in equirectangular format into six images corresponding to the faces of a cube (cubemap).</br>The tool automatically creates a folder next to the original file and saves the faces using the original filename plus the face suffix (+X, −X, +Y, −Y, +Z, −Z).</br>These images can be opened in external editors for tasks such as anonymization, blurring, fixing artifacts near the poles, or inserting additional information.</br>The face resolution can be defined by the user, allowing a balance between performance and visual quality.
+<div align="center">
+<table style="text-align: left; width: 275px;" border="0" cellpadding="0" cellspacing="0">
+  <tbody>
+    <tr>
+      <td><img src="https://github.com/LEOXINGU/lftools/blob/main/images/tutorial/vr360_eq_cube.jpg"></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+### Extract Perspective View
+Extracts a perspective (pinhole) image from a 360° equirectangular image, simulating the framing of a conventional camera oriented toward a specified viewing direction.
+<div align="center">
+<table style="text-align: left; width: 275px;" border="0" cellpadding="0" cellspacing="0">
+  <tbody>
+    <tr>
+      <td><img src="https://github.com/LEOXINGU/lftools/blob/main/images/tutorial/vr360_extract_perspective.jpg"></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+
+
 ## Vector
 
 
@@ -1701,8 +1990,20 @@ Extends lines at their <b>start</b> and/or <b>end</b> points.
 </table>
 </div>
 
+### Light Geometry Cleanup
+</br>This tool performs a light geometric cleanup directly on the input layer.</br></br>It:</br>- removes features with null or empty geometries directly from the original layer;</br>- records the deleted feature IDs in the processing log;</br>- exports the attributes of removed features to a no-geometry table;</br>- removes duplicate vertices for line and polygon features.</br></br>Note: Invalid geometries are not fixed or deleted by this tool.</br>
+<div align="center">
+<table style="text-align: left; width: 275px;" border="0" cellpadding="0" cellspacing="0">
+  <tbody>
+    <tr>
+      <td><img src="https://github.com/LEOXINGU/lftools/blob/main/images/tutorial/vect_geometry_cleanup.jpg"></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
 ### Line sequence
-This script fills in a certain attribute of the features of a layer of lines according to their connectivity sequence between them.
+This tool assigns a sequential value to connected line features based on their topological order. It is ideal for mapping drainage networks, road segments, pipelines, irrigation systems, or any linear vector structure where directional order matters. Users can define the sequence direction (forward, reverse, or both), group by an attribute field, and set a spatial tolerance for node connection. The result is written directly to the layer in custom fields.
 <div align="center">
 <table style="text-align: left; width: 275px;" border="0" cellpadding="0" cellspacing="0">
   <tbody>
@@ -1806,7 +2107,7 @@ This script fills a certain attribute of the features of a layer of points accor
 
 
 ### Azimute e distância
-Cálculo de pontos ou linha a partir de um conjunto de azimutes e distâncias.
+Cálculo de pontos ou de uma linha a partir de um conjunto de <b>distâncias horizontais</b> e <b>direções.</b></br>    <p></br>      As direções podem ser informadas como:</br>    </p></br>    <ul></br>      <li><b>Azimutes</b> (0–360°, em formato decimal ou DMS), por exemplo:<br></br>          <code>34°12'43.2"</code>, <code>165.25</code></br>      </li></br>      <li><b>Rumos em quadrantes</b> (rumo + quadrante/direção), por exemplo:<br></br>          <code>34°12'43.2" NE</code>, <code>N 34°12'43.2" E</code>, <code>47°33'15.3" SE</code></br>      </li></br>    </ul></br>    <p></br>      Ambos os formatos podem ser misturados na mesma lista de direções. Os rumos são convertidos automaticamente em azimutes para o cálculo da poligonal.</br>    </p></br>    
 <div align="center">
 <table style="text-align: left; width: 275px;" border="0" cellpadding="0" cellspacing="0">
   <tbody>
@@ -2137,6 +2438,18 @@ Esta ferramenta possibilita copiar ou mover arquivos para uma nova pasta a parti
 </table>
 </div>
 
+### Exportar área de voo para KML da DJI
+Exporta feições poligonais para um KML simplificado compatível com controles de voo da DJI.</br>            Geometrias multipartes são reduzidas à primeira parte do polígono, anéis internos são removidos e a saída é automaticamente transformada para WGS84 (EPSG:4326).
+<div align="center">
+<table style="text-align: left; width: 275px;" border="0" cellpadding="0" cellspacing="0">
+  <tbody>
+    <tr>
+      <td><img src="https://github.com/LEOXINGU/lftools/blob/main/images/tutorial/drone_exportDJI_KML.jpg"></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
 ### Fotos por blocos
 Esta ferramenta separa fotografias de drones em novas pastas para serem processadas por blocos, a partir de uma camada de polígonos (blocos) e da camadas de fotografias com geotag.
 <div align="center">
@@ -2149,8 +2462,32 @@ Esta ferramenta separa fotografias de drones em novas pastas para serem processa
 </table>
 </div>
 
-### Gerar arquivo de GCP a partir de camada
-Gera arquivo texto com Pontos de Controle no Terreno (GCP) a partir de uma camada de pontos.
+### Gerar arquivo de GCP para Agisoft Metashape
+Gera um <b>arquivo TXT com Pontos de Controle no Terreno (GCP)</b> a partir de uma <b>camada de pontos</b><br> para importação no <b>Agisoft Metashape</b>.</br></br><p></br>  <b>Formato de saída:</b></br>  <code>Name, X, Y, Z, X_error, Y_error, Z_error</code></br></p></br></br><p></br>  <b>Observações:</b></br></p></br>  - As coordenadas <b>X</b> e <b>Y</b> são obtidas da <b>geometria do ponto</b>.</br>  - O valor de <b>Z</b> pode ser obtido a partir de um <b>campo</b> ou da <b>geometria 3D</b> da camada.</br>  - Se nenhum <b>campo Z</b> for fornecido e a geometria não possuir <b>valor Z</b>, a <b>coordenada Z</b> será definida como <b>0</b>.</br>  - Para melhores resultados no <b>Agisoft Metashape</b>, utilize <b>sistemas de coordenadas projetados</b>.</br>
+<div align="center">
+<table style="text-align: left; width: 275px;" border="0" cellpadding="0" cellspacing="0">
+  <tbody>
+    <tr>
+      <td><img src="https://github.com/LEOXINGU/lftools/blob/main/images/tutorial/drone_createGCP_Agisoft.jpg"></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+### Gerar arquivo de GCP para o CloudCompare
+Gera arquivo texto com Pontos de Controle no Terreno (GCP) a partir de uma camada de pontos para o CloudCompare.
+<div align="center">
+<table style="text-align: left; width: 275px;" border="0" cellpadding="0" cellspacing="0">
+  <tbody>
+    <tr>
+      <td><img src="https://github.com/LEOXINGU/lftools/blob/main/images/tutorial/drone_createGCPforCC.jpg"></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+### Gerar arquivo de GCP para o WebODM
+Gera arquivo texto com Pontos de Controle no Terreno (GCP) a partir de uma camada de pontos para ser carregado no WebODM.
 <div align="center">
 <table style="text-align: left; width: 275px;" border="0" cellpadding="0" cellspacing="0">
   <tbody>
@@ -2280,7 +2617,7 @@ Esta ferramenta retorna o(s) ponto(s) de tendência central para agrupamento de 
 
 
 ### Correção de Pontos RTK
-Realiza a correção da base RTK utilizando as coordenas pós-processsas, por exemplo pelo PPP, e aplica as correções a todos os pontos Rover.
+Aplica a correção da base RTK utilizando coordenadas pós-processadas (por exemplo, PPP), por meio do cálculo de um vetor de translação geocêntrico aplicado a todos os pontos rover. Opcionalmente realiza a propagação das incertezas posicionais e fornece resultados nos sistemas geocêntrico e topocêntrico local (E, N, U).
 <div align="center">
 <table style="text-align: left; width: 275px;" border="0" cellpadding="0" cellspacing="0">
   <tbody>
@@ -2304,7 +2641,7 @@ Carrega um arquivo NMEA de rastreio GNSS (protocolo 0183) como uma camada do tip
 </div>
 
 ### POS para camada
-Carrega um arquivo POS resultante do processamento de dados GNSS como uma camada do tipo ponto.</br>Compatibilidade: RTKLIB, IBGE-PPP</br>Tipos:</br>◼️ Todos os pontos processados</br>◼️ Último ponto
+Carrega um arquivo POS (.pos) de processamento GNSS como camada de pontos.</br>Compatibilidade: RTKLIB e IBGE-PPP.</br>Tipos:</br>◼️ Todos os pontos processados</br>◼️ Último ponto</br></br>Para posicionamento relativo (RTK/PPK), os desvios-padrão da estação base podem ser usados para propagar as precisões das coordenadas do rover.
 <div align="center">
 <table style="text-align: left; width: 275px;" border="0" cellpadding="0" cellspacing="0">
   <tbody>
@@ -2315,7 +2652,7 @@ Carrega um arquivo POS resultante do processamento de dados GNSS como uma camada
 </table>
 </div>
 
-### Semicinemático
+### Semicinemático (Stop and Go)
 Encontra os pontos centrais (vértices) das concentrações de pontos levantados pelo método Seminemático (stop and go) provenientes do processamento de dados GNSS.</br>Dados de entrada:</br>◼️ Camada do tipo ponto gerada do arquivo .pos do RTKLIB ou IBGE-PPP</br>◼️ Tempo mínimo de levantamento do ponto em minutos</br>◼️ Tolerância em centímetros para considerar o ponto estático
 <div align="center">
 <table style="text-align: left; width: 275px;" border="0" cellpadding="0" cellspacing="0">
@@ -2331,6 +2668,18 @@ Encontra os pontos centrais (vértices) das concentrações de pontos levantados
 
 ## Mão na Roda
 
+
+### Estilos Mágicos
+Esta ferramenta <b>aplica estilos</b> cartográficos automáticos às suas camadas no QGIS, como um passe de mágica.</br>Transforme pontos, linhas, polígonos e rasters em representações visuais prontas para mapas profissionais — simples, rápidas e com um toque criativo.
+<div align="center">
+<table style="text-align: left; width: 275px;" border="0" cellpadding="0" cellspacing="0">
+  <tbody>
+    <tr>
+      <td><img src="https://github.com/LEOXINGU/lftools/blob/main/images/tutorial/easy_magic_styles.jpg"></td>
+    </tr>
+  </tbody>
+</table>
+</div>
 
 ### Medir camadas
 Esta ferramenta calcula em campos virtuais os comprimentos de feições do tipo linha e o perímetro e área de feições do tipo polígono para todas as camadas.
@@ -2481,6 +2830,100 @@ Esta ferramenta realiza a troca do tipo de codificação de um arquivo <b>.sql</
   <tbody>
     <tr>
       <td><img src="https://github.com/LEOXINGU/lftools/blob/main/images/tutorial/post_encoding.jpg"></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+
+
+## Qualidade
+
+
+### Acurácia posicional 3D
+Esta ferramenta pode ser utilizada para avaliar a acurácia posicional planialtimétrica (3D) de produtos cartográficos digitais.</br></br><b>Saídas</b></br>1. <b>Cálculo das discrepâncias</b>: diferenças nas coordenadas X, Y e Z, incluindo as resultantes planimétrica (XY) e altimétrica (Z).</br>2. <b>Relatório de acurácia</b>: relatório do Padrão de Exatidão Cartográfica contendo valores de REMQ e classificação conforme o PEC-PCD Planimétrico e o PEC-PCD Altimétrico.</br></br><b>Requisitos de Entrada</b></br>- As camadas de entrada devem formar pares de <b>PointZ</b>.</br>- Cada vetor é gerado por dois vértices (pontos homólogos):</br>    1. O primeiro vértice corresponde ao ponto de teste.</br>    2. O segundo vértice corresponde ao ponto de checagem.
+<div align="center">
+<table style="text-align: left; width: 275px;" border="0" cellpadding="0" cellspacing="0">
+  <tbody>
+    <tr>
+      <td><img src="https://github.com/LEOXINGU/lftools/blob/main/images/tutorial/qualy_3d.jpg"></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+### Acurácia posicional altimétrica
+Esta ferramenta pode ser utilizada para avaliar a acurácia posicional altimétrica (Z) de Modelos Digitais de Elevação (MDE).</br></br><b>Saídas:</b></br>1. Cálculo das discrepâncias em Z para o ponto de referência.</br>2. Relatório do Padrão de Exatidão Cartográfica com resultado da REMQ e classificação do PEC-PCD.</br></br><b>Requisitos de Entrada:</b></br>- Raster do MDE</br>- Camada de pontos com campo de altitude (Z)
+<div align="center">
+<table style="text-align: left; width: 275px;" border="0" cellpadding="0" cellspacing="0">
+  <tbody>
+    <tr>
+      <td><img src="https://github.com/LEOXINGU/lftools/blob/main/images/tutorial/qualy_vertical.jpg"></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+### Acurácia posicional de Nuvem de Pontos
+Esta ferramenta pode ser utilizada para avaliar a acurácia posicional altimétrica (Z) de nuvem de pontos.</br></br><b>Saídas:</b></br>1. Cálculo das discrepâncias em Z para o ponto da nuvem mais próximo do ponto de referência.</br>2. Relatório do Padrão de Exatidão Cartográfica com resultado da REMQ e classificação do PEC-PCD.</br></br><b>Requisitos de Entrada:</b></br>- Nuvem de pontos no formato .txt</br>- Camada de pontos com campo de altitude (Z)
+<div align="center">
+<table style="text-align: left; width: 275px;" border="0" cellpadding="0" cellspacing="0">
+  <tbody>
+    <tr>
+      <td><img src="https://github.com/LEOXINGU/lftools/blob/main/images/tutorial/qualy_pc.jpg"></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+### Acurácia posicional planimétrica
+Esta ferramenta pode ser utilizada para avaliar a acurácia posicional planimétrica (2D) de produtos cartográficos digitais.</br></br><b>Saídas</b></br>1. <b>Cálculo das discrepâncias</b>: diferenças nas coordenadas X e Y, incluindo as resultantes planimétrica (XY).</br>2. <b>Relatório de acurácia</b>: relatório do Padrão de Exatidão Cartográfica contendo valores de REMQ e classificação conforme o PEC-PCD Planimétrico.</br></br><b>Requisitos de Entrada</b></br>- A camada de entrada deve consistir em linhas com dois vértices.</br>- Os vértices devem corresponder aos pontos homólogos, de tal forma que o primeiro vértice corresponde ao ponto de teste e o segundo vértice corresponde ao ponto de referência.
+<div align="center">
+<table style="text-align: left; width: 275px;" border="0" cellpadding="0" cellspacing="0">
+  <tbody>
+    <tr>
+      <td><img src="https://github.com/LEOXINGU/lftools/blob/main/images/tutorial/qualy_horizontal.jpg"></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+
+
+## RV 360°
+
+
+### Cubemap para Equiretangular
+Reconstrói uma imagem 360° no formato equiretangular a partir das seis faces de um cubemap.</br>A ferramenta lê os arquivos correspondentes às faces (+X, −X, +Y, −Y, +Z, −Z), recompõe o panorama e gera uma nova imagem no mesmo padrão da original.</br>Ideal para retornar ao formato 360° após processos de edição, anonimização ou inserção de informações nas faces do cubo.</br>Quando disponível, os metadados EXIF da imagem original podem ser reaplicados na imagem final para manter informações de GPS e compatibilidade com visualizadores 360°.
+<div align="center">
+<table style="text-align: left; width: 275px;" border="0" cellpadding="0" cellspacing="0">
+  <tbody>
+    <tr>
+      <td><img src="https://github.com/LEOXINGU/lftools/blob/main/images/tutorial/vr360_cube_eq.jpg"></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+### Equiretangular para Cubemap (Gerar Faces)
+Converte uma imagem 360° no formato equiretangular em seis imagens correspondentes às faces de um cubo (cubemap).</br>A ferramenta cria automaticamente uma pasta ao lado do arquivo original e salva as faces com o nome do arquivo seguido do sufixo da face (+X, −X, +Y, −Y, +Z, −Z).</br>Essas imagens podem ser abertas em editores externos para tarefas como anonimização, borramento, correções nos polos ou inserção de informações.</br>A resolução das faces pode ser definida pelo usuário, permitindo escolher entre desempenho e qualidade visual.
+<div align="center">
+<table style="text-align: left; width: 275px;" border="0" cellpadding="0" cellspacing="0">
+  <tbody>
+    <tr>
+      <td><img src="https://github.com/LEOXINGU/lftools/blob/main/images/tutorial/vr360_eq_cube.jpg"></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+### Extrair vista perspectiva
+Extrai uma imagem em projeção perspectiva (pinhole) a partir de uma imagem 360° no formato equiretangular, simulando o enquadramento de uma câmera convencional orientada para uma direção específica no espaço.
+<div align="center">
+<table style="text-align: left; width: 275px;" border="0" cellpadding="0" cellspacing="0">
+  <tbody>
+    <tr>
+      <td><img src="https://github.com/LEOXINGU/lftools/blob/main/images/tutorial/vr360_extract_perspective.jpg"></td>
     </tr>
   </tbody>
 </table>
@@ -2753,6 +3196,18 @@ O maior valor de largura ou altura da imagem original é redimensionado para o v
 ## Relevo
 
 
+### Baixar MDE
+Ferramenta que simplifica o download de Modelos Digitais de Elevação (MDE), permitindo ao usuário definir a área de interesse diretamente no QGIS. Suporta o acesso ao FABDEM e a outros MDEs modernos, gerando automaticamente o recorte exato da extensão selecionada para uso imediato em seus projetos.
+<div align="center">
+<table style="text-align: left; width: 275px;" border="0" cellpadding="0" cellspacing="0">
+  <tbody>
+    <tr>
+      <td><img src="https://github.com/LEOXINGU/lftools/blob/main/images/tutorial/relief_download.jpg"></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
 ### Definir coordenada Z pelo MDE
 Esta ferramenta substitui as coordenadas Z de uma camada existente pelo valor da célula mais próxima de um Modelo Digital de Elevação (MDE).
 <div align="center">
@@ -2866,6 +3321,18 @@ Inverte a ordem dos vértices para polígonos e linhas.
 </table>
 </div>
 
+### Limpeza Geométrica Leve
+</br>Esta ferramenta executa uma leve limpeza geométrica diretamente na camada de entrada.</br></br>Ela:</br>- remove da camada original as feições com geometria nula ou vazia;</br>- registra no log os IDs das feições apagadas;</br>- exporta os atributos das feições removidas para uma tabela sem geometria;</br>- remove vértices duplicados de feições lineares e poligonais.</br></br>Obs.: Geometrias inválidas não são corrigidas nem removidas por esta ferramenta.</br>
+<div align="center">
+<table style="text-align: left; width: 275px;" border="0" cellpadding="0" cellspacing="0">
+  <tbody>
+    <tr>
+      <td><img src="https://github.com/LEOXINGU/lftools/blob/main/images/tutorial/vect_geometry_cleanup.jpg"></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
 ### Linhas para polígono
 Esta ferramenta gera uma camada de polígono a partir de uma camada de linhas conectadas.
 <div align="center">
@@ -2915,7 +3382,7 @@ Esta ferramenta permite a conversão e reprojeção automática de todas as cama
 </div>
 
 ### Sequenciar linhas
-Este script preenche um determinado atributo das feições de uma camada do tipo linha de acordo com sua sequência de conectividade entre as linhas.
+Esta ferramenta permite atribuir um valor sequencial a feições lineares conectadas, com base na ordem de conectividade entre elas. Ideal para aplicações em redes de drenagem, sistemas de irrigação, estradas, dutos e qualquer estrutura vetorial linear em que a sequência seja relevante. É possível definir o sentido da numeração (vante, ré ou ambos), aplicar agrupamentos por campo de atributo e ajustar a tolerância espacial para conexão entre os vértices. O resultado é armazenado diretamente na camada, em campos personalizados.
 <div align="center">
 <table style="text-align: left; width: 275px;" border="0" cellpadding="0" cellspacing="0">
   <tbody>
@@ -2961,3 +3428,5 @@ Identifica a sobreposição entre feições de uma camada do tipo polígono.
   </tbody>
 </table>
 </div>
+
+
